@@ -1,0 +1,6 @@
+{
+  "name": "cerita-market-preview",
+  "private": true,
+  "type": "module",
+  "scripts": { "preview": "node scripts/preview.mjs" }
+}
