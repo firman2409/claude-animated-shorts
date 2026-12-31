@@ -1,0 +1,41 @@
+{
+  "name": "cerita-market-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Studio produksi animasi vertikal CERITA MARKET (karakter 2D di dunia 3D)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "siapkan": "bash scripts/siapkan.sh",
+    "studio": "remotion studio src/index.ts",
+    "cek": "tsc --noEmit && node scripts/cek.mjs",
+    "gambar": "node scripts/render.mjs gambar",
+    "draf": "node scripts/render.mjs draf",
+    "video": "node scripts/render.mjs video",
+    "audio": "node scripts/audio.mjs buat",
+    "audio:cek": "node scripts/audio.mjs cek"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "6.0.2",
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.4",
+    "@remotion/bundler": "4.0.553",
+    "@remotion/cli": "4.0.553",
+    "@remotion/renderer": "4.0.553",
+    "@remotion/three": "4.0.553",
+    "esbuild": "0.28.2",
+    "postprocessing": "6.39.6",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "remotion": "4.0.553",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/three": "0.180.0",
+    "typescript": "5.9.3"
+  }
+}
