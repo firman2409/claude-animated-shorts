@@ -5,3 +5,5 @@ __pycache__/
 *.log
 .DS_Store
 public/episode/*/audio/campuran.wav
+public/episode/inflasi-bakso/audio/narasi.wav
+public/episode/*/audio/pengguna/

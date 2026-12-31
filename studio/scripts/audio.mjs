@@ -8,6 +8,8 @@ if (!e) { console.error(`Episode tidak dikenal: ${id}. Pilihan: ${Object.keys(EP
 const salah = periksa(e); if (salah.length) { console.error(salah.join("\n")); process.exit(1); }
 const di = path.join(AKAR, "public/episode", id, "audio"), durasi = totalFrame(e) / 30;
 const narasi = ["narasi.wav", "narasi.mp3", "narasi.m4a"].map((x) => path.join(di, x)).find((x) => fs.existsSync(x)) ?? null;
+/** file milik pengguna di audio/pengguna/ dipakai kalau ada; tidak ikut Git */
+const milik = (n) => { const p = path.join(di, "pengguna", n); return fs.existsSync(p) ? p : null; };
 if (mode === "cek") {
   console.log(`${id}: video ${durasi.toFixed(2)} dtk`);
   for (const [n, p] of [["narasi", narasi], ["campuran", path.join(di, "campuran.wav")]]) {
@@ -22,7 +24,7 @@ if (mode === "cek") {
 } else {
   const aw = awalAdegan(e), kerja = path.join(AKAR, "out", id), rencana = path.join(kerja, "rencana_audio.json");
   fs.mkdirSync(di, { recursive: true }); fs.mkdirSync(kerja, { recursive: true });
-  fs.writeFileSync(rencana, JSON.stringify({ durasi, narasi, musik: e.musik ?? null, keluar: path.join(di, "campuran.wav"),
+  fs.writeFileSync(rencana, JSON.stringify({ durasi, narasi, musik: e.musik ? { ...e.musik, file: milik("musik.wav") } : null, klik: milik("klik.wav"), keluar: path.join(di, "campuran.wav"),
     sfx: e.adegan.flatMap((a, i) => (a.sfx ?? []).map((s) => ({ t: (aw[i] + s.f) / 30, jenis: s.jenis, db: s.db ?? 0 }))) }, null, 1));
   const venv = path.join(AKAR, ".venv/bin/python");
   const r = spawnSync(fs.existsSync(venv) ? venv : "python3", [path.join(AKAR, "scripts/audio/buat_audio.py"), rencana], { stdio: "inherit" });

@@ -15,6 +15,7 @@
     "draf": "node scripts/render.mjs draf",
     "video": "node scripts/render.mjs video",
     "audio": "node scripts/audio.mjs buat",
+    "narasi": "node scripts/narasi.mjs",
     "audio:cek": "node scripts/audio.mjs cek"
   },
   "dependencies": {

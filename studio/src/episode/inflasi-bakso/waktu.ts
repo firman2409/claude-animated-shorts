@@ -1,3 +1,10 @@
-// Lama tiap baris naskah (detik), nomor sesuai NASKAH.md. SEMENTARA: perkiraan, ganti dengan ukuran rekaman narasi.
-// Semua adegan dan gerakan ikut menyesuaikan.
-export const WAKTU = [5.0, 6.9, 5.8, 5.4, 3.1, 2.7, 7.8, 5.0, 9.5, 4.7, 3.5, 3.1, 5.3];
+// Waktu dari rekaman narasi: satu entri per baris NASKAH.md, detik di file public/episode/inflasi-bakso/audio/sumber/<suara>.mp3
+import SUARA from "./suara.json";
+/** lama tiap baris (detik) */
+export const WAKTU = SUARA.map((s) => s.b - s.a);
+/** frame saat sebuah kata mulai terdengar, dihitung dari awal baris ke-n */
+export const kata = (n: number, teks: string, geser = 0) => {
+  const s = SUARA[n - 1], k = s.kata.find((x) => x[0] === teks);
+  if (!k) throw new Error(`Kata "${teks}" tidak ada di baris ${n}`);
+  return Math.max(0, Math.round((Number(k[1]) - s.a) * 30) + geser);
+};

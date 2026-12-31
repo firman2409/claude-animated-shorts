@@ -57,7 +57,7 @@ export type Properti =
   | { jenis: "papan"; x: number; y: number; z: number; teks: string; lebar?: number; a?: number; naik?: number }
   | { jenis: "gerobak"; x: number; z: number; putar?: number }
   | { jenis: "laci"; x: number; z: number; buka: number };
-export type JenisSfx = "wus" | "pop" | "koin" | "langkah" | "dentum" | "tepuk";
+export type JenisSfx = "wus" | "pop" | "koin" | "langkah" | "dentum" | "tepuk" | "klik";
 
 export type Adegan = {
   id: string; durasi: number; latar: NamaLatar; cahaya: Cahaya;

@@ -22,12 +22,20 @@ def bunyi(jenis, i):
         b = np.zeros((2, ns(0.4)))
         for k in range(3): place(b, G.clink(r, 2400 + 500 * k, 0.2), 0.05 * k, 0.8 ** k)
         return b
+    if jenis == "klik": return st(read_wav(R["klik"])[0]) if R.get("klik") else modal(0.08, [(2100, 1, 0.012), (3400, 0.5, 0.008)], r)
     raise SystemExit(f"Jenis sfx tidak dikenal: {jenis}")
 
 
 def puncak(x, db):
     m = np.max(np.abs(x))
     return st(x) * (dbg(db) / m if m > 0 else 0)
+
+
+def berkas(p):
+    """musik milik pengguna (wav 48 kHz), dipotong sepanjang video dengan pudar di akhir"""
+    x = st(read_wav(p)[0])[:, :N]
+    b = np.zeros((2, N)); b[:, : x.shape[1]] = x
+    return fades(b, 0.02, min(2.0, R["durasi"] / 4))
 
 
 def musik(suasana):
@@ -56,7 +64,7 @@ if R["narasi"]:
     v = v * dbg(-16 - integrated(v)); suara = np.zeros((2, N)); place(suara, v, 0)
     mix += suara
 if R["musik"]:
-    m = musik(R["musik"]["suasana"]); m *= dbg(-24 + R["musik"].get("db", 0) - integrated(m))
+    m = berkas(R["musik"]["file"]) if R["musik"].get("file") else musik(R["musik"]["suasana"]); m *= dbg(-24 + R["musik"].get("db", 0) - integrated(m))
     if suara is not None:  # musik turun 5 dB selama narasi terdengar
         w = ns(0.12); env = np.convolve(np.abs(suara).mean(0), np.ones(w) / w, "same") > dbg(-42)
         halus = ns(0.25); m = m * (1 - (1 - dbg(-5)) * np.convolve(env.astype(float), np.ones(halus) / halus, "same"))

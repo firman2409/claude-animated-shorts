@@ -1,7 +1,7 @@
 # Kenapa Bakso Makin Mahal? (naskah v1)
 
-Status: naskah disetujui, adegan versi 1 siap ditinjau (`papan-cerita.jpg`). **Narasi dan video belum dibuat.**
-Perkiraan 70 detik (169 kata). Durasi pasti mengikuti rekaman narasi.
+Status: naskah dan adegan disetujui, narasi sudah dibuat (ElevenLabs paket gratis: Arya, Naufal, Herna). Video final belum dirender.
+Waktu di tabel adalah perkiraan awal; waktu sebenarnya ada di `suara.json`.
 Karakter: Pak Danu (yang mengalami), Raka (yang bertanya), Bu Sari (penjual bakso).
 
 | # | Waktu | Bagian | Suara | Kalimat | Gambar | Dasar |

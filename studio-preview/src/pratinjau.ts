@@ -3,7 +3,7 @@ import { inflasiBakso as utama } from "../../studio/src/episode/inflasi-bakso";
 import type { Episode } from "../../studio/src/sistem/tipe";
 
 /** [adegan, jeda di akhir adegan yang dibuang (frame)] */
-const PILIHAN: [string, number][] = [["kait", 6], ["inti", 6], ["ajakan", 24]];
+const PILIHAN: [string, number][] = [["kait", 6], ["ajakan", 24]];
 export const pratinjau: Episode = {
   ...utama, id: "pratinjau",
   adegan: PILIHAN.map(([id, potong]) => {
