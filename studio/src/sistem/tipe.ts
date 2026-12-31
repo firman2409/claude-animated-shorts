@@ -44,6 +44,8 @@ export type Transisi = { jenis: "potong" | "silang" | "geser" | "iris" | "kilat"
 export type BarisNarasi = { a: number; b: number; teks: string };
 export type Overlay =
   | { jenis: "judul"; a: number; b: number; teks: string; kecil?: string }
+  /** ajakan penutup: pertanyaan untuk komentar + tombol ikuti; wajib ada di adegan terakhir */
+  | { jenis: "cta"; a: number; b: number; tanya: string; komentar?: string; tombol?: string }
   | { jenis: "angka"; a: number; b: number; dari: number; ke: number; awalan?: string; akhiran?: string; label: string; catatan?: string }
   | { jenis: "grafik"; a: number; b: number; judul: string; data: { label: string; nilai: number }[]; awalan?: string; akhiran?: string; catatan: string };
 /** tumpukan koin 3D; tinggi = [frame, jumlah koin] */
@@ -68,6 +70,7 @@ export type Episode = {
   id: string; judul: string;
   /** 1 sampai 3 id karakter dari sistem/karakter.ts */ karakter: string[];
   adegan: Adegan[]; subtitle?: boolean;
+  /** uji teknis, bukan untuk tayang: boleh tanpa CTA */ uji?: boolean;
   musik?: { suasana: "hangat" | "tegang"; db?: number } | null;
 };
 /** waktu per kata hasil transkripsi narasi (detik, dari awal video) */

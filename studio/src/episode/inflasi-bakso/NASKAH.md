@@ -1,7 +1,7 @@
 # Kenapa Bakso Makin Mahal? (naskah v1)
 
 Status: naskah disetujui, adegan versi 1 siap ditinjau (`papan-cerita.jpg`). **Narasi dan video belum dibuat.**
-Perkiraan 64 detik (156 kata). Durasi pasti mengikuti rekaman narasi.
+Perkiraan 70 detik (169 kata). Durasi pasti mengikuti rekaman narasi.
 Karakter: Pak Danu (yang mengalami), Raka (yang bertanya), Bu Sari (penjual bakso).
 
 | # | Waktu | Bagian | Suara | Kalimat | Gambar | Dasar |
@@ -17,8 +17,10 @@ Karakter: Pak Danu (yang mengalami), Raka (yang bertanya), Bu Sari (penjual baks
 | 9 | 43–52 dtk | Ke depan | **Narator** | Sekarang inflasi kita sekitar tiga persen setahun. Kelihatannya kecil. Tapi kalau bakso naik secepat itu, sepuluh tahun lagi harganya hampir dua puluh tujuh ribu. | Grafik batang: Rp20.000 ke Rp26.900, diberi label "simulasi 3% per tahun". | [4]; 20.000 × 1,03^10 = 26.878 |
 | 10 | 52–57 dtk | Inti | **Narator** | Jadi, uang yang diam di laci jumlahnya tetap. Yang menyusut baksonya. | Laci terbuka: uang utuh, mangkuk di sebelahnya mengecil. | [3] |
 | 11 | 57–60 dtk | Penutup | **Raka** | Kalau begitu, saya pesan untuk sepuluh tahun lagi, Bu! | Raka angkat tangan, merasa jenius. |  |
-| 12 | 60–63 dtk | Penutup | **Bu Sari** | Boleh. Bayarnya harga sepuluh tahun lagi, ya. | Bu Sari tersenyum. Raka kaget. Judul CERITA MARKET. |  |
+| 12 | 60–63 dtk | Penutup | **Bu Sari** | Boleh. Bayarnya harga sepuluh tahun lagi, ya. | Bu Sari tersenyum. Raka kaget. |  |
+| 13 | 63–68 dtk | CTA | **Narator** | Dulu semangkuk bakso berapa di kotamu? Tulis di komentar, dan ikuti Cerita Market! | Ketiga tokoh melambai. Kartu pertanyaan dan tombol "+ Ikuti CERITA MARKET". |  |
 
+Logo CERITA MARKET tampil sepanjang video di tengah atas.
 Subtitle memakai angka ("Rp20.000", "2022"), narasi dibaca dengan kata.
 Keterangan di layar saat baris 2-4: "Contoh harga: OJK, 2023". Saat baris 9: "Simulasi, bukan ramalan. Inflasi 3,01%: BPS, November 2026".
 

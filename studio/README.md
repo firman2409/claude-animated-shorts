@@ -46,6 +46,8 @@ contoh/            hasil render uji
 
 **Templat** (`src/templat/adegan.ts`): `pembuka`, `dialog`, `sorotan`, `berjalan`, `penjelasan`, `penutup`. Hasilnya data biasa, jadi bisa ditimpa: `{ ...dialog({...}), guncang: [{ f: 20 }] }`.
 
+**Logo dan CTA:** tulisan CERITA MARKET selalu tampil di tengah atas (posisi: `MEREK.logo` di `src/sistem/merek.ts`). Adegan terakhir wajib punya overlay `cta`; `npm run cek` menolak episode tanpa CTA, kecuali yang bertanda `uji: true`.
+
 **Karakter** (`src/sistem/karakter.ts`): `sari`, `danu`, `raka`, `nisa`. Tambah tokoh dengan menambah satu entri.
 
 | Pilihan | Isi |

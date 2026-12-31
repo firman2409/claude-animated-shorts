@@ -5,7 +5,7 @@ import b8 from "@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2";
 export const MEREK = {
   nama: "CERITA MARKET", tinta: "#241726", krem: "#fff6e3", teks: "#2b1f2e", teksRedup: "#6d5f6b",
   utama: "#1f8a70", redup: "#c9bfae", sorot: "#ffd35c", font: "'Baloo Cerita', sans-serif",
-  /** batas aman 1080x1920: tombol dan keterangan Shorts / Reels / TikTok menutupi tepi */ aman: { atas: 170, bawah: 380, sisi: 90 },
+  /** logo = jarak logo dari tepi atas; isi overlay mulai di bawahnya (aman.atas). Batas aman 1080x1920: tombol dan keterangan Shorts / Reels / TikTok menutupi tepi */ logo: 146, aman: { atas: 256, bawah: 380, sisi: 90 },
 };
 let mulai = false;
 /** font dibundel dari npm (OFL), jadi render tidak butuh internet */

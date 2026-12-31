@@ -75,15 +75,22 @@ const inti: Adegan = { id: "inti", durasi: lama(10), latar: "kampung", cahaya: "
   kamera: [{ f: 0, jenis: "sedang", bidang: 4.9, geser: [1.0, -0.1, 0], sudut: 6 }, { f: 6, dur: p(10, 0.55), jenis: "sedang", bidang: 4.8, geser: [0.95, -0.25, 0], naik: 2.3, sudut: 2 }], sfx: [{ f: p(10, 0.14), jenis: "wus" }, { f: p(10, 0.62), jenis: "pop" }] };
 
 const m12 = D[10] + JEDA, akhir = m12 + D[11];
-const tutup: Adegan = { id: "tutup", durasi: akhir + 54, latar: "pasar", cahaya: "day", transisi: { jenis: "silang", dur: 10 },
+const tutup: Adegan = { id: "tutup", durasi: akhir + 26, latar: "pasar", cahaya: "day", transisi: { jenis: "silang", dur: 10 },
   narasi: [baris(11, "Kalau begitu, saya pesan untuk 10 tahun lagi, Bu!"), baris(12, "Boleh. Bayarnya harga 10 tahun lagi, ya.", m12)],
-  overlay: [{ jenis: "judul", a: akhir + 2, b: akhir + 54, teks: "CERITA MARKET" }],
   pemain: [orang("raka", -0.62, 0, [{ f: 0, ekspresi: "senang", gestur: "tunjukAtas" }, { f: m12, ekspresi: "senyum", gestur: "diam", hadap: 1 }, { f: akhir - 4, ekspresi: "kaget", gestur: "angkatTangan", hadap: 0 }], [[0, D[10]]]),
     orang("sari", 0.62, 0, [{ f: 0, ekspresi: "netral", hadap: -1 }, { f: m12, ekspresi: "senyumLebar", gestur: "jelaskan", hadap: 0 }], [[m12, akhir]])],
   properti: [{ jenis: "gerobak", x: 0.1, z: -1.1 }],
   kamera: [{ f: 0, jenis: "sedang", bidang: 4.2, sudut: 5 }, { f: m12, potong: true, jenis: "dekat", target: ["sari"], bidang: 2.1, sudut: -8 }, { f: akhir - 6, potong: true, jenis: "data", bidang: 4.6, sudut: 0 }],
-  guncang: [{ f: akhir - 4 }], sfx: [{ f: m12, jenis: "pop" }, { f: akhir - 4, jenis: "dentum" }, { f: akhir + 2, jenis: "wus" }] };
+  guncang: [{ f: akhir - 4 }], sfx: [{ f: m12, jenis: "pop" }, { f: akhir - 4, jenis: "dentum" }]};
+
+/** CTA: pertanyaan yang mudah dijawab + ajakan mengikuti */
+const ajakan: Adegan = { id: "ajakan", durasi: D[12] + 24, latar: "kampung", cahaya: "golden", transisi: { jenis: "geser", dur: 12 },
+  narasi: [baris(13, "Dulu semangkuk bakso berapa di kotamu? Tulis di komentar, dan ikuti Cerita Market!")],
+  overlay: [{ jenis: "cta", a: 6, b: D[12] + 24, tanya: "Dulu semangkuk bakso berapa di kotamu?" }],
+  pemain: [orang("danu", -0.98, 0.1, [{ f: 0, ekspresi: "senyum", gestur: "pegang", benda: "mangkuk" }]), orang("sari", 0, -0.2, [{ f: 0, ekspresi: "senyumLebar", gestur: "tunjukAtas" }, { f: p(13, 0.6), ekspresi: "senang", gestur: "lambai" }]),
+    orang("raka", 0.98, 0.1, [{ f: 0, ekspresi: "senang", gestur: "tunjukAtas" }, { f: p(13, 0.6), ekspresi: "tertawa", gestur: "angkatTangan" }])],
+  kamera: [{ f: 0, jenis: "data", bidang: 5.6, sudut: -5, geser: [0, 0.3, 0] }, { f: 4, dur: p(13, 0.9), jenis: "data", bidang: 5.4, sudut: 4, geser: [0, 0.3, 0] }], sfx: [{ f: 6, jenis: "pop" }, { f: 28, jenis: "koin" }, { f: p(13, 0.62), jenis: "tepuk" }] };
 
 export const inflasiBakso: Episode = { id: "inflasi-bakso", judul: "Kenapa Bakso Makin Mahal?", karakter: ["danu", "raka", "sari"], musik: { suasana: "hangat", db: -3 },
   // adegan di sini panjang, jadi dorongan kamera bawaan dikecilkan supaya tokoh tidak terpotong
-  adegan: [kait, th1990, th2000, th2022, tanya, arti, sebab, depan, inti, tutup].map((a) => ({ ...a, kamera: a.kamera.map((k) => ({ dorong: 0.0004, ...k })) })) };
+  adegan: [kait, th1990, th2000, th2022, tanya, arti, sebab, depan, inti, tutup, ajakan].map((a) => ({ ...a, kamera: a.kamera.map((k) => ({ dorong: 0.0004, ...k })) })) };

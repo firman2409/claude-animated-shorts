@@ -2,7 +2,7 @@
 import { inflasiBakso as utama } from "../../studio/src/episode/inflasi-bakso";
 import type { Episode } from "../../studio/src/sistem/tipe";
 
-const PILIHAN = ["kait", "sebab", "inti"], POTONG = 6; // POTONG = jeda di akhir adegan yang dibuang (frame)
+const PILIHAN = ["kait", "inti", "ajakan"], POTONG = 6; // POTONG = jeda di akhir adegan yang dibuang (frame)
 export const pratinjau: Episode = {
   ...utama, id: "pratinjau",
   adegan: PILIHAN.map((id) => {

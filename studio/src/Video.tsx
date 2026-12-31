@@ -4,7 +4,7 @@ import { Kanvas, type Kualitas } from "./sistem/Kanvas";
 import { efekLayar, lapisan, subtitleEpisode } from "./sistem/hitung";
 import { muatFont } from "./sistem/merek";
 import { FPS, LEBAR, type Kata } from "./sistem/tipe";
-import { EfekLayar, LapisData, Panduan, Subtitle } from "./overlay/Overlay";
+import { EfekLayar, LapisData, Logo, Panduan, Subtitle } from "./overlay/Overlay";
 import { EPISODE } from "./episode";
 
 export type PropsVideo = { episode: string; kualitas: Kualitas; panduan: boolean; /** diisi otomatis oleh Root */ audio: string | null; kata: Kata[] | null };
@@ -21,6 +21,7 @@ export const Video: React.FC<PropsVideo> = ({ episode, kualitas, panduan, audio,
       ))}
       <LapisData data={e.adegan[utama.i].overlay} f={utama.f} />
       <EfekLayar {...ef} />
+      <Logo />
       {e.subtitle === false ? null : <Subtitle f={f} potongan={sub} />}
       {panduan ? <Panduan /> : null}
       {audio ? <Audio src={staticFile(audio)} /> : null}

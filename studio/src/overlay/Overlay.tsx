@@ -23,6 +23,29 @@ export const Subtitle: React.FC<{ f: number; potongan: Potongan[] }> = ({ f, pot
   );
 };
 
+/** tulisan logo: selalu tampil di tempat yang sama, di atas semua transisi */
+export const Logo: React.FC = () => (
+  <div style={{ position: "absolute", top: M.logo, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+    <div style={{ ...kartu, borderWidth: 7, borderRadius: 26, padding: "5px 30px 1px", fontSize: 50, fontWeight: 800, lineHeight: 1.2, letterSpacing: 1, whiteSpace: "nowrap" }}>CERITA <span style={{ color: M.utama }}>MARKET</span></div>
+  </div>
+);
+
+const Cta: React.FC<{ d: Extract<Data, { jenis: "cta" }>; f: number }> = ({ d, f }) => {
+  const g = f - d.a, masuk = (n: number) => ({ opacity: luncur((g - n + 1) / 6), transform: `scale(${0.8 + 0.2 * lenting((g - n + 1) / 9)})` });
+  const denyut = g > 50 ? 1 + 0.035 * Math.sin((g - 50) * 0.32) : 1;
+  return (
+    <div style={{ position: "absolute", top: M.aman.atas + 14, left: M.aman.sisi, right: M.aman.sisi, textAlign: "center", fontFamily: M.font, display: "flex", flexDirection: "column", alignItems: "center", gap: 26 }}>
+      <div style={{ ...kartu, padding: "28px 44px 24px", ...masuk(0) }}>
+        <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.05 }}>{d.tanya}</div>
+        <div style={{ fontSize: 46, fontWeight: 700, color: M.teksRedup, marginTop: 10 }}>{d.komentar ?? "Tulis di kolom komentar"}</div>
+      </div>
+      <div style={masuk(22)}>
+        <div style={{ background: M.utama, color: "#fff", border: `9px solid ${M.tinta}`, borderRadius: 60, padding: "12px 56px 6px", fontSize: 66, fontWeight: 800, lineHeight: 1.15, transform: `scale(${denyut})` }}>{d.tombol ?? "+ Ikuti CERITA MARKET"}</div>
+      </div>
+    </div>
+  );
+};
+
 const Judul: React.FC<{ d: Extract<Data, { jenis: "judul" }>; f: number }> = ({ d, f }) => (
   <div style={{ position: "absolute", top: M.aman.atas, left: M.aman.sisi, right: M.aman.sisi, textAlign: "center", fontFamily: M.font, opacity: muncul(f, d.a, d.b), transform: `scale(${0.8 + 0.2 * lenting((f - d.a + 1) / 9)})` }}>
     {d.kecil ? <div style={{ display: "inline-block", background: M.utama, color: "#fff", border: `7px solid ${M.tinta}`, borderRadius: 24, padding: "2px 30px", fontSize: 42, fontWeight: 700, marginBottom: 14 }}>{d.kecil}</div> : null}
@@ -66,7 +89,7 @@ const Grafik: React.FC<{ d: Extract<Data, { jenis: "grafik" }>; f: number }> = (
   );
 };
 export const LapisData: React.FC<{ data?: Data[]; f: number }> = ({ data, f }) => (
-  <>{(data ?? []).filter((d) => f >= d.a && f < d.b).map((d, i) => d.jenis === "judul" ? <Judul key={i} d={d} f={f} /> : d.jenis === "angka" ? <Angka key={i} d={d} f={f} /> : <Grafik key={i} d={d} f={f} />)}</>
+  <>{(data ?? []).filter((d) => f >= d.a && f < d.b).map((d, i) => d.jenis === "judul" ? <Judul key={i} d={d} f={f} /> : d.jenis === "cta" ? <Cta key={i} d={d} f={f} /> : d.jenis === "angka" ? <Angka key={i} d={d} f={f} /> : <Grafik key={i} d={d} f={f} />)}</>
 );
 export const EfekLayar: React.FC<{ iris: number; kilat: number }> = ({ iris, kilat }) => (
   <>

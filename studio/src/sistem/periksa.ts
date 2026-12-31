@@ -9,6 +9,7 @@ export const periksa = (e: Episode): string[] => {
   if (new Set(e.karakter).size !== n) s.push("karakter ganda di daftar episode");
   for (const k of e.karakter) if (!(k in KARAKTER)) s.push(`karakter "${k}" tidak dikenal`);
   if (!e.adegan.length) s.push("episode tidak punya adegan");
+  if (!e.uji && !e.adegan.at(-1)?.overlay?.some((o) => o.jenis === "cta")) s.push("adegan terakhir belum punya CTA (overlay jenis \"cta\")");
   if (new Set(e.adegan.map((a) => a.id)).size !== e.adegan.length) s.push("id adegan ganda");
   e.adegan.forEach((a, i) => {
     const di = `adegan "${a.id}":`, urut = (x: { f: number }[], nama: string) => { if (x.some((v, j) => j && v.f < x[j - 1].f)) s.push(`${di} ${nama} tidak urut`); };

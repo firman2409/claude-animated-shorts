@@ -3,7 +3,7 @@ import type { Episode } from "../../sistem/tipe";
 import { dialog, pembuka, penjelasan, penutup, sorotan } from "../../templat/adegan";
 
 export const ujiCoba: Episode = {
-  id: "uji-coba", judul: "Uji coba studio", karakter: ["sari", "danu", "raka"],
+  id: "uji-coba", judul: "Uji coba studio", uji: true, karakter: ["sari", "danu", "raka"],
   musik: { suasana: "hangat" },
   adegan: [
     pembuka({ id: "pembuka", durasi: 60, latar: "pasar", judul: "Kenapa harga naik?", kecil: "UJI COBA",
