@@ -47,7 +47,14 @@ export type Overlay =
   | { jenis: "angka"; a: number; b: number; dari: number; ke: number; awalan?: string; akhiran?: string; label: string; catatan?: string }
   | { jenis: "grafik"; a: number; b: number; judul: string; data: { label: string; nilai: number }[]; awalan?: string; akhiran?: string; catatan: string };
 /** tumpukan koin 3D; tinggi = [frame, jumlah koin] */
-export type Properti = { jenis: "koin"; x: number; z: number; tinggi: [number, number][] };
+export type Properti =
+  | { jenis: "koin"; x: number; z: number; tinggi: [number, number][] }
+  /** tumpukan mangkuk bakso (maks 40); skala = [frame, ukuran] */
+  | { jenis: "mangkuk"; x: number; z: number; y?: number; tinggi: [number, number][]; skala?: [number, number][] }
+  /** papan tulisan; muncul di frame a, menjadi merah berpanah di frame naik */
+  | { jenis: "papan"; x: number; y: number; z: number; teks: string; lebar?: number; a?: number; naik?: number }
+  | { jenis: "gerobak"; x: number; z: number; putar?: number }
+  | { jenis: "laci"; x: number; z: number; buka: number };
 export type JenisSfx = "wus" | "pop" | "koin" | "langkah" | "dentum" | "tepuk";
 
 export type Adegan = {

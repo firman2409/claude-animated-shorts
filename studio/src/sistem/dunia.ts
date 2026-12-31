@@ -13,6 +13,7 @@ import { FPS } from "./tipe";
 import { karakter } from "./karakter";
 import { acak, jepit, kameraPada, luncur, posisi, sikap } from "./hitung";
 import { MATAHARI, buatLatar } from "./latar";
+import { LapisProperti } from "./properti";
 
 const EKSPRESI: Record<Ekspresi, Expr> = {
   netral: "neutral", serius: "stern", senyum: "smile", senyumLebar: "smile_closed", senang: "grin", tertawa: "laugh", bersiul: "whistle",
@@ -104,6 +105,7 @@ export class Dunia {
   private petaAwan: Record<"day" | "golden", THREE.Texture[]>;
   private tapak: Record<"day" | "golden", THREE.Material>; private ekor: THREE.Material;
   private arah = new Map<string, THREE.Vector3>();
+  private lapisProperti = new LapisProperti(this.root);
 
   constructor() {
     const R = this.root;
@@ -181,7 +183,7 @@ export class Dunia {
     // pemain
     ad.pemain.forEach((p, i) => this.pemain(this.papan[i] ?? (this.papan[i] = new Papan(this.root, this.tapak.day, this.ekor)), p, f, ad, cam, kanan, S, c.fov));
     for (let i = ad.pemain.length; i < this.papan.length; i++) this.papan[i].tampil(false);
-    this.tataKoin(ad, f);
+    this.tataKoin(ad, f); this.lapisProperti.tata(ad, f);
     const maju = cam.getWorldDirection(new THREE.Vector3());
     return { fokus: Math.max(0.3, pusat.sub(cam.position).dot(maju)), blur: c.blur };
   }
@@ -227,7 +229,7 @@ export class Dunia {
   }
 
   private tataKoin(ad: Adegan, f: number) {
-    const ps = ad.properti ?? [], T = 0.075, MAKS = 40, m = new THREE.Matrix4();
+    const ps = (ad.properti ?? []).filter((p) => p.jenis === "koin"), T = 0.075, MAKS = 40, m = new THREE.Matrix4();
     ps.forEach((p, i) => {
       let o = this.koin[i];
       if (!o) {
