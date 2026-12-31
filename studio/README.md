@@ -69,6 +69,8 @@ Studio **tidak membuat suara narasi**. Siapkan rekaman sendiri, atau minta Claud
 - `public/episode/<id>/audio/narasi.wav` (atau `.mp3` / `.m4a`), dimulai dari detik 0 video
 - `public/episode/<id>/audio/kata.json` (opsional): `[{ "word": "Pagi", "start": 0.2, "end": 0.5 }, ...]` dalam detik
 
+Render final: `npm run final -- <id>`. Prosesnya per 5 detik dan bisa dilanjutkan kalau terputus.
+
 Kalau narasi terdiri dari beberapa suara, simpan rekamannya di `audio/sumber/<suara>.mp3` dan waktunya di `src/episode/<id>/suara.json` (contoh: `inflasi-bakso`), lalu `npm run narasi -- <id>` menyusun `narasi.wav` dan `kata.json`.
 
 Jalankan `npm run audio -- <id>` lagi. Tanpa `kata.json`, waktu subtitle hanya perkiraan dari teks `narasi` di data adegan.

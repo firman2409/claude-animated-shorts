@@ -1,6 +1,6 @@
 # Kenapa Bakso Makin Mahal? (naskah v1)
 
-Status: naskah dan adegan disetujui, narasi sudah dibuat (ElevenLabs paket gratis: Arya, Naufal, Herna). Video final belum dirender.
+Status: naskah dan adegan disetujui, narasi sudah dibuat (ElevenLabs paket gratis: Arya, Naufal, Herna). Video final sudah dirender (76,7 detik).
 Waktu di tabel adalah perkiraan awal; waktu sebenarnya ada di `suara.json`.
 Karakter: Pak Danu (yang mengalami), Raka (yang bertanya), Bu Sari (penjual bakso).
 
